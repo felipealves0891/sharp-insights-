@@ -1,0 +1,25 @@
+.container-loader{
+  
+  /*
+  * Created with https://www.css-gradient.com
+  * Gradient link: https://www.css-gradient.com/?c1=2b2e33&c2=00bfff&gt=l&gd=dbr
+  */
+  background: var(--color-bg-primary) !important;
+  background: linear-gradient(315deg, var(--color-bg-panel), var(--color-bg-primary)) !important;
+
+}
+
+.loader {
+  border-top-color: #3498db;
+  animation: spin 1s linear infinite;
+  justify-self: center;
+}
+
+.logo-header{
+  font-size: 3em;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

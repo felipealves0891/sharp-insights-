@@ -1,7 +1,8 @@
 body {
   background-color: #181A20;
-  padding: 2vh 2vw;
+  padding: 0vh 2vw;
   color: #E4E6EB;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .root {
@@ -10,13 +11,21 @@ body {
 }
 
 .container-main {
-  height: 85vh;
+  height: 80vh;
   column-gap: 16px;
 }
 
 .container {
   border-radius: 8px;
   border: 1px solid #9070DB;
+  
+  /*
+  * Created with https://www.css-gradient.com
+  * Gradient link: https://www.css-gradient.com/?c1=2b2e33&c2=00bfff&gt=l&gd=dbr
+  */
+  background: var(--color-bg-primary);
+  background: linear-gradient(315deg, var(--color-bg-panel), var(--color-bg-primary));
+    
 }
 
 .container-left {
@@ -25,7 +34,7 @@ body {
 }
 
 .container-center {
-  box-shadow: 0px 0px 5px #9070DB;
+  box-shadow: 0px 0px 5px var(--color-accent-blue);
 }
 
 .container-right {
@@ -35,10 +44,11 @@ body {
 
 .container-left header,
 .container-right header {
-  box-shadow: 0px 1px 3px #9070DB;
+  box-shadow: 0px 1px 3px var(--color-accent-blue);
 }
 
 
-header.logo-header {
+.logo-header {
   font-size: 18pt;
+  color: var(--color-text-main); 
 }

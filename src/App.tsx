@@ -1,29 +1,27 @@
 import './App.css'
+import AppHeaderComponent from './components/app-header-component/AppHeaderComponent'
+import LoaderComponent from './components/loader-component/LoaderComponent'
 import MainComponent from './components/main-component/MainComponent'
 import SolutionExplorerComponent from './components/solution-explorer-component/SolutionExplorerComponent'
+
 
 function App() {
   return (
     <>
-      <header className='mb-5 logo-header'>
-        <h1><b>#</b> Sharp Insights</h1>
-      </header>
+      <LoaderComponent />
+      <AppHeaderComponent />
       <div className="container-main flex h-full">
-        
-        <div className="container container-left flex-1">
+        <div className="container container-left flex flex-col flex-1">
           <SolutionExplorerComponent />
         </div>
-        
         <div className="container container-center flex-3">
           <MainComponent />
         </div>
-        
         <div className="container container-right flex-1 ">
           <header className='flex p-3 justify-evenly'>
-            <h4>Analysis Explorer</h4>
+            <h4 className='font-semibold text-lg audiowide-regular'>Analysis Explorer</h4>
           </header>
         </div>
-
       </div>
     </>
   )
