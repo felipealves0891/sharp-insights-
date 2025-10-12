@@ -11,7 +11,15 @@ const AppContext = createContext<AppContextModel>({
   explorer: null,
   setExplorer: () => {},
   itemId: "",
-  setItemId: () => {}
+  setItemId: () => {},
+  requestId: "",
+  setRequestId: () => {},
+  classDiagramText: "",
+  flowTrackingText: "",
+  setCallDiagramText: () => {},
+  setFlowTrackingText: () => {},
+  callGraphText: "",
+  setCallGraphText: () => {}
 });
 
 export default AppContext;

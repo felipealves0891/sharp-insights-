@@ -1,6 +1,8 @@
-import { useCallback, useContext, useRef } from 'react';
+import { useCallback, useContext, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Repository from '../../services/repository';
 import AppContext from '../../contexts/app-context/AppContext';
+import LogoComponent from '../logo-component/LogoComponent';
 
 export enum AnalysisState {
   None = 0,
@@ -9,8 +11,21 @@ export enum AnalysisState {
   Completed = 3
 };
 
-export default function AppHeaderComponent() {
-  const { displayLoadingScreen, hideLoadingScreen, setExplorer } = useContext(AppContext);
+interface AppHeaderComponentProps {
+  requestId?: string | null
+}
+
+export default function AppHeaderComponent(props: AppHeaderComponentProps) {
+  const { 
+    displayLoadingScreen, 
+    hideLoadingScreen, 
+    setExplorer, 
+    setRequestId, 
+    setCallDiagramText, 
+    setFlowTrackingText,
+    setCallGraphText
+  } = useContext(AppContext);
+
   const fileInputRef = useRef<any>(null);
   const stateProcess = {
     0: () => displayLoadingScreen("Desculpe, Tivemos um problema!"),
@@ -19,20 +34,22 @@ export default function AppHeaderComponent() {
     3: () => hideLoadingScreen()
   };
 
+  const navigate = useNavigate();
   const tracking = useCallback((async (repository: Repository, id: string): Promise<void> => {
     let processed = false;
 
     const interval = setInterval(async () => {
+      if(processed) return;
+      
       var response = await repository.State(id);
       stateProcess[response.data]();
       if (response.data != 3)
         return;
 
-      clearInterval(interval);
-      var result = await repository.Get(id);
-      setExplorer(result.data.explorer);
       processed = true;
+      clearInterval(interval);
       hideLoadingScreen();
+      navigate(`/?request_id=${id}`);
     }, 500);
 
   }), [displayLoadingScreen, hideLoadingScreen, setExplorer, stateProcess]);
@@ -43,8 +60,9 @@ export default function AppHeaderComponent() {
     displayLoadingScreen("Aguarde, sua solução esta na fila para ser processada!");
     var repository = new Repository();
     var id = await repository.Start(formData);
+    setRequestId(id.data);
     await tracking(repository, id.data);
-  }), [displayLoadingScreen, tracking]);
+  }), [displayLoadingScreen, tracking, setRequestId]);
 
   const handleFileChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.currentTarget.files;
@@ -58,14 +76,33 @@ export default function AppHeaderComponent() {
   const triggerFileInput = () => {
     fileInputRef?.current?.click(); // Programmatically click the hidden input
   };
+  
+  const loadData = useCallback(async (id: string) => {
+    displayLoadingScreen("Preparando o ambiente!");
+    var repository = new Repository();
+    var result = await repository.GetExplorer(id);
+    var diagram = await repository.GetDiagram(id);
+    var flowTracking = await repository.GetTracking(id);
+    var callGraph = await repository.GetCallGraph(id);
+    setExplorer(result.data);
+    setCallDiagramText(diagram.data);
+    setFlowTrackingText(flowTracking.data);
+    setCallGraphText(callGraph.data);
+    hideLoadingScreen();
+  }, [displayLoadingScreen, setExplorer, setCallDiagramText, setFlowTrackingText, hideLoadingScreen]);
+
+  useEffect(() => {
+    if(props.requestId){
+      loadData(props.requestId);
+    } 
+  }, [props]);
+
 
   return (
     <header className='flex'>
       <nav className="border-gray-200 w-full ">
-        <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto py-2">
-          <span className="flex items-center space-x-3 rtl:space-x-reverse logo-header">
-            <h1 className='rubik-distressed-regular'><b>#</b> Sharp Insights</h1>
-          </span>
+        <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto">
+          <LogoComponent />
           <div className="hidden w-full md:block md:w-auto" id="navbar-default">
             <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0">
               <li>
@@ -76,7 +113,7 @@ export default function AppHeaderComponent() {
                   multiple={false}
                   onChange={handleFileChange}
                 />
-                <button onClick={triggerFileInput} className="bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">
+                <button onClick={triggerFileInput} className="bg-transparent p-5 hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">
                   Selecione a Solução
                 </button>
               </li>

@@ -5,6 +5,7 @@ import AppContext from "../../contexts/app-context/AppContext";
 
 interface TreeViewProps {
   data: TreeNodeModel[];
+  
 };
 
 export default function TreeViewComponent(props: TreeViewProps) {
@@ -12,12 +13,9 @@ export default function TreeViewComponent(props: TreeViewProps) {
   const [_, selectItem] = useState<TreeNodeModel | null>(null);
   const [name, setName] = useState<string>("");
 
-  const handleSelect = (node: TreeNodeModel) => {
-    const nameParts: string[] = node.name.split(".");
-    const namePart: string = nameParts[nameParts.length - 1];  
-    console.log("Selected node:", node);
-    console.log("Selected name:", namePart);
-    setName(namePart);
+  const handleSelect = async (node: TreeNodeModel) => {
+    if(node.type != "Class") return;
+    setName(node.name);
     selectItem(node);
     setItemId(node.id);
   };

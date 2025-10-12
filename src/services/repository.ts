@@ -1,5 +1,5 @@
 import axios, { type AxiosInstance, type AxiosResponse } from 'axios';
-import type { AnalysisResult } from '../models/analysis-models';
+import type { Node } from '../models/analysis-models';
 
 export default class Repository {
   private axios: AxiosInstance;
@@ -34,7 +34,19 @@ export default class Repository {
     return await this.axios.get(`/${id}/state`);
   }
   
-  async Get(id: string): Promise<AxiosResponse<AnalysisResult>> {
-    return await this.axios.get(`/${id}/result`);
+  async GetExplorer(id: string): Promise<AxiosResponse<Node>> {
+    return await this.axios.get(`/${id}/explorer`);
+  }
+
+  async GetDiagram(id: string): Promise<AxiosResponse<string>> {
+    return await this.axios.get(`/${id}/diagram`);
+  }
+  
+  async GetTracking(id: string): Promise<AxiosResponse<string>> {
+    return await this.axios.get(`/${id}/tracking`);
+  }
+  
+  async GetCallGraph(id: string): Promise<AxiosResponse<string>> {
+    return await this.axios.get(`/${id}/call-graph`);
   }
 }

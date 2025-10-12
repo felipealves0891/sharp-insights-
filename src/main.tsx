@@ -3,11 +3,18 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import AppContextProvider from './contexts/app-context/AppContextProvider.tsx'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AppContextProvider>
-      <App />
-    </AppContextProvider>
-  </StrictMode>,
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={
+          <AppContextProvider>
+            <App />
+          </AppContextProvider>
+        } />
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>
 )

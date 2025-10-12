@@ -13,4 +13,12 @@ export interface AppContextModel {
   setExplorer: (node: Node | null) => void;
   itemId: string;
   setItemId: (itemId: string) => void;
+  requestId: string;
+  setRequestId: (requestId: string) => void;
+  classDiagramText: string;
+  setCallDiagramText: (callDiagramText: string) => void;
+  flowTrackingText: string;
+  setFlowTrackingText: (flowTrackingText: string) => void;
+  callGraphText: string;
+  setCallGraphText: (callGraphText: string) => void;
 };

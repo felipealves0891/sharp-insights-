@@ -9,11 +9,11 @@ export default function SolutionExplorerComponent() {
   let data: TreeNodeModel[] = [];
 
   if(explorer){
-    data = explorer.children.map(mapNodeToTreeNodeModel)
+    data = [explorer].map(mapNodeToTreeNodeModel)
   }
   
   function mapNodeToTreeNodeModel(sourceNode: Node): TreeNodeModel {
-    const targetNode: TreeNodeModel = { id: sourceNode.id, name: sourceNode.name };
+    const targetNode: TreeNodeModel = { id: sourceNode.id, name: sourceNode.name, type: sourceNode.type };
     if (sourceNode.children && sourceNode.children.length > 0) {
       targetNode.children = sourceNode.children.map(child =>
         mapNodeToTreeNodeModel(child)

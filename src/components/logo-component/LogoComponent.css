@@ -1,0 +1,46 @@
+/* Paleta de Cores (Referência):
+   - Azul Elétrico (Destaque Principal - NÃO USADO NO TEXTO H1 AGORA): #00BFFF
+   - Laranja Solar (Destaque Secundário - AGORA USADO NO H1): #FFC300
+   - Branco Neutro (Texto Principal - Tagline): #E4E6EB
+   - Preto Profundo (Fundo, se precisar): #181A20
+*/
+
+.header-logo-text {
+    /* Container para alinhar os dois textos */
+    display: flex;
+    flex-direction: row;
+    align-items: center; /* Alinha o texto à esquerda (ou 'center' se preferir centralizado) */
+    font-family: Arial, sans-serif; /* Substitua por sua fonte sans-serif moderna, se tiver */
+    line-height: 1.1;
+    padding: 10px; /* Espaçamento interno opcional */
+}
+
+.icon-log {
+    width: 5em;
+    height: 5em;
+}
+
+.sharp-insights {
+    /* Estilo para o nome principal "SharpInsights" */
+    font-size: 2.5em; /* Tamanho da fonte principal (ajuste conforme necessário) */
+    font-weight: 700; /* Negrito */
+    color: #FFC300; /* Laranja Solar - AGORA A COR DO H1 */
+    margin: 0;
+    text-transform: capitalize; /* Garante letras iniciais maiúsculas */
+}
+
+.tagline {
+    /* Estilo para a tagline "Clarity for Legacy Code" */
+    font-size: 0.9em; /* Tamanho menor que o h1 */
+    font-weight: 400;
+    color: #E4E6EB; /* Branco Neutro/Cinza Claro - Boa legibilidade em fundo escuro */
+    opacity: 0.8; /* Levemente menos proeminente que o nome */
+    margin: 0;
+    margin-top: 5px; /* Pequeno espaçamento entre o H1 e a Tagline */
+}
+
+/* Exemplo de uso em um fundo escuro (opcional) */
+.example-dark-background {
+    background-color: #181A20; /* Preto Profundo / Cinza Noturno */
+    padding: 20px;
+}

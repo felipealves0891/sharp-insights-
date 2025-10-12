@@ -3,7 +3,7 @@ import { useState } from "react";
 export interface TreeNodeModel {
   id: string;
   name: string;
-  fullname: string;
+  type: string;
   children?: TreeNodeModel[];
   isExpanded?: boolean;
   isSelected?: boolean;

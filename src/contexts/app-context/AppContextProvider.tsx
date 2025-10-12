@@ -11,6 +11,10 @@ export default function AppContextProvider(props: AppContextProviderProps) {
   const [explorer, setExplorer] = useState<Node | null>(null);
   const [loading, setLoading] = useState<LoadingModel>({state: false, text: "Aguarde estamos preparando tudo..."});
   const [itemId, setItemId] = useState("");
+  const [requestId, setRequestId] = useState("");
+  const [ classDiagramText, setCallDiagramText ] = useState<string>('');
+  const [ flowTrackingText, setFlowTrackingText ] = useState<string>('');
+  const [ callGraphText, setCallGraphText ] = useState<string>('');
 
   const displayLoadingScreen = (text: string) => setLoading({ state: true, text: text });
   const hideLoadingScreen = () => setLoading({state: false, text: "Aguarde estamos preparando tudo..."});
@@ -22,8 +26,30 @@ export default function AppContextProvider(props: AppContextProviderProps) {
     setExplorer: setExplorer,
     loading: loading,
     itemId: itemId,
-    setItemId: setItemId
-  }), [displayLoadingScreen, hideLoadingScreen, setExplorer, explorer, loading]);
+    setItemId: setItemId,
+    requestId: requestId,
+    setRequestId: setRequestId,
+    classDiagramText: classDiagramText,
+    setCallDiagramText: setCallDiagramText,
+    flowTrackingText: flowTrackingText,
+    setFlowTrackingText: setFlowTrackingText,
+    callGraphText: callGraphText,
+    setCallGraphText: setCallGraphText
+  }), [
+    displayLoadingScreen, 
+    hideLoadingScreen, 
+    setExplorer, 
+    explorer, 
+    loading, 
+    requestId, 
+    setRequestId,
+    classDiagramText,
+    setCallDiagramText,
+    flowTrackingText,
+    setFlowTrackingText,
+    callGraphText,
+    setCallGraphText
+  ]);
 
   return (
     <AppContext.Provider value={memo}>
