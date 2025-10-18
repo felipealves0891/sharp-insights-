@@ -12,7 +12,8 @@ mermaid.initialize({
   theme: "dark", 
   securityLevel: 'loose', 
   look: 'handDrawn',
-  maxTextSize: 10000000
+  maxTextSize: 10000000,
+  darkMode: true
 });
 
 export function MermaidViewerComponent(props: MermaidViewerComponentProps) {
@@ -26,6 +27,7 @@ export function MermaidViewerComponent(props: MermaidViewerComponentProps) {
     mermaid.render(id, code).then(({ svg, bindFunctions }) => {
       if (!containerRef.current) return;
       containerRef.current.innerHTML = svg;
+      
       if(bindFunctions)
         bindFunctions(containerRef.current as unknown as Element);
       

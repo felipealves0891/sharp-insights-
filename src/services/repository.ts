@@ -38,15 +38,19 @@ export default class Repository {
     return await this.axios.get(`/${id}/explorer`);
   }
 
-  async GetDiagram(id: string): Promise<AxiosResponse<string>> {
-    return await this.axios.get(`/${id}/diagram`);
+  async GetDiagramClass(id: string): Promise<AxiosResponse<string>> {
+    return await this.axios.get(`/${id}/diagram/class`);
   }
   
-  async GetTracking(id: string): Promise<AxiosResponse<string>> {
-    return await this.axios.get(`/${id}/tracking`);
+  async GetDiagramTracking(id: string): Promise<AxiosResponse<string>> {
+    return await this.axios.get(`/${id}/diagram/tracking`);
   }
   
-  async GetCallGraph(id: string): Promise<AxiosResponse<string>> {
-    return await this.axios.get(`/${id}/call-graph`);
+  async GetDiagramCallGraph(id: string): Promise<AxiosResponse<string>> {
+    return await this.axios.get(`/${id}/diagram/call-graph`);
+  }
+  
+  async GetEntriesMethods(id: string, itemId: string): Promise<AxiosResponse<any[]>> {
+    return await this.axios.get(`/${id}/classes/methods/entries/${itemId}`);
   }
 }

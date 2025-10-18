@@ -5,6 +5,7 @@ import LoaderComponent from './components/loader-component/LoaderComponent'
 import MainComponent from './components/main-component/MainComponent'
 import SolutionExplorerComponent from './components/solution-explorer-component/SolutionExplorerComponent'
 import { useLocation } from 'react-router-dom';
+import AnalysisExplorerComponent from './components/analysis-explorer-component/AnalysisExplorerComponent'
 
 function App() {
   const location = useLocation();
@@ -28,9 +29,7 @@ function App() {
           <MainComponent expand={handleClickExpand} />
         </div>
         <div className={`container container-right flex-1 ${layoutExpanded ? "hidden" : ""}`}>
-          <header className='flex p-3 justify-evenly'>
-            <h4 className='font-semibold text-lg audiowide-regular'>Analysis Explorer</h4>
-          </header>
+          <AnalysisExplorerComponent />
         </div>
       </div>
     </>

@@ -81,9 +81,9 @@ export default function AppHeaderComponent(props: AppHeaderComponentProps) {
     displayLoadingScreen("Preparando o ambiente!");
     var repository = new Repository();
     var result = await repository.GetExplorer(id);
-    var diagram = await repository.GetDiagram(id);
-    var flowTracking = await repository.GetTracking(id);
-    var callGraph = await repository.GetCallGraph(id);
+    var diagram = await repository.GetDiagramClass(id);
+    var flowTracking = await repository.GetDiagramTracking(id);
+    var callGraph = await repository.GetDiagramCallGraph(id);
     setExplorer(result.data);
     setCallDiagramText(diagram.data);
     setFlowTrackingText(flowTracking.data);
@@ -93,6 +93,7 @@ export default function AppHeaderComponent(props: AppHeaderComponentProps) {
 
   useEffect(() => {
     if(props.requestId){
+      setRequestId(props.requestId);
       loadData(props.requestId);
     } 
   }, [props]);
